@@ -1,0 +1,10 @@
+@use "./vendors/tailwind";
+@use "./base/root";
+@use "./layout/header";
+@use "./layout/footer";
+@use "./layout/homepage";
+@use "./layout/main";
+@use "./components/cart";
+@use "./components/products";
+@use "./components/portalmodal";
+@use "./utils/loader";

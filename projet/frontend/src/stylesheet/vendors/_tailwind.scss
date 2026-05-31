@@ -1,0 +1,17 @@
+@use '../utils/variables' as *;
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+  .button {
+    @apply px-8 py-2 rounded border;
+    background: $color-secondary;
+    color: $color-light;
+  }
+
+  .button:hover {
+    background: $color-primary;
+  }
+}

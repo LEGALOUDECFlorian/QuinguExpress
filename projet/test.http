@@ -1,0 +1,82 @@
+### Inscription
+POST http://localhost:3000/auth/register
+Content-Type: application/json
+
+{
+  "firstName": "John",
+  "lastName": "Doe",
+  "email": "john@doe.fr",
+  "password": "password123",
+  "phone": "0123456789",
+  "address": "1 rue de la paix"
+}
+
+### Connexion
+POST http://localhost:3000/auth/login
+Content-Type: application/json
+
+{
+  "email": "john@doe.fr",
+  "password": "password123"
+}
+
+### Récupérer le panier utilisateur
+GET http://localhost:3000/carts/users/5
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjUsImVtYWlsIjoiam9obkBkb2UuZnIiLCJyb2xlIjoidXNlciIsImlhdCI6MTc3OTc0MDI2MSwiZXhwIjoxNzc5NzQ3NDYxfQ.3nl32JYuzcikJwPtXDhP-7lTcYcnh4KlR-SvgFQluvc
+
+### Créer un panier pour l'utilisateur connecté
+POST http://localhost:3000/carts/add
+Authorization: Bearer TON_TOKEN_ICI
+Content-Type: application/json
+
+{
+  "userId": 5,
+  "products": []
+}
+
+### Récupérer le panier utilisateur
+GET http://localhost:3000/carts/users/5
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjUsImVtYWlsIjoiam9obkBkb2UuZnIiLCJyb2xlIjoidXNlciIsImlhdCI6MTc3OTc0MDI2MSwiZXhwIjoxNzc5NzQ3NDYxfQ.3nl32JYuzcikJwPtXDhP-7lTcYcnh4KlR-SvgFQluvc
+
+### Ajouter des produits au panier
+PUT http://localhost:3000/carts/4
+Authorization: Bearer TON_TOKEN_ICI
+Content-Type: application/json
+
+{
+  "merge": true,
+  "products": [
+    {
+      "id": 1,
+      "quantity": 2
+    },
+    {
+      "id": 2,
+      "quantity": 1
+    }
+  ]
+}
+
+### Vider le panier
+PUT http://localhost:3000/carts/4
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjUsImVtYWlsIjoiam9obkBkb2UuZnIiLCJyb2xlIjoidXNlciIsImlhdCI6MTc3OTc0NDQyMSwiZXhwIjoxNzc5NzUxNjIxfQ.btTVzzplRNg7GFD6oARtSCzVzp0Ei0NbXW_sCNeBFHw
+Content-Type: application/json
+
+{
+  "merge": false,
+  "products": []
+}
+
+### Récupérer mes paniers
+GET http://localhost:3000/me/carts
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjUsImVtYWlsIjoiam9obkBkb2UuZnIiLCJyb2xlIjoidXNlciIsImlhdCI6MTc3OTc0NDQyMSwiZXhwIjoxNzc5NzUxNjIxfQ.btTVzzplRNg7GFD6oARtSCzVzp0Ei0NbXW_sCNeBFHw
+
+### Modifier un panier d'un autre utilisateur
+PUT http://localhost:3000/carts/1
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjUsImVtYWlsIjoiam9obkBkb2UuZnIiLCJyb2xlIjoidXNlciIsImlhdCI6MTc3OTc0NTk5NywiZXhwIjoxNzc5NzUzMTk3fQ.FLcOcX946rgGeHG4z4HINDfQUoJ7gOgxte_Jcq7VH8M
+Content-Type: application/json
+
+{
+  "merge": false,
+  "products": []
+}

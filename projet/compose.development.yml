@@ -1,0 +1,52 @@
+services:
+  frontend:
+    build: 
+      context: ./frontend
+      dockerfile: Dockerfile.development
+    ports: 
+      - "5173:5173"
+    environment:
+      VITE_API_URL: "http://localhost:3000"
+    develop:
+      watch:
+        - action: sync
+          path: ./frontend/src
+          target: /app/src
+        - action: sync+restart
+          path: ./frontend
+          target: /app
+          ignore:
+            - src
+        - action: rebuild
+          path: ./frontend/package.json
+  backend:
+    build: ./backend
+    restart: on-failure
+    ports:
+      - "3000:3000"
+    environment:
+      PGUSER: "oclock"
+      PGPASSWORD: "oclock-password"
+      PGHOST: "database"
+      PGPORT: "5432"
+      PGDATABASE: "shop"
+    depends_on:
+      - database
+  database:
+    image: postgres:17
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: "oclock"
+      POSTGRES_PASSWORD: "oclock-password"
+      POSTGRES_DB: "shop"
+    volumes:
+      - ./backend/init.sql:/docker-entrypoint-initdb.d/init.sql
+      - local-express-data:/var/lib/postgresql/data
+  adminer:
+    image: adminer:latest
+    ports:
+      - "8080:8080"
+
+volumes:
+  local-express-data:

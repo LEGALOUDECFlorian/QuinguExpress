@@ -1,0 +1,21 @@
+@use 'sass:color';
+
+$color-background-body: linear-gradient(180deg, #f5f7fb 0%, #edf2f7 55%, #dae5f2 100%);
+$color-surface: #ffffff;
+$color-surface-alt: #f7fbff;
+$color-primary: #1f7a8c;
+$color-secondary: #0f3b5c;
+$color-accent: #f3a712;
+$color-danger: #d64545;
+$color-muted: #5f6d7a;
+$color-light: #f0f4f8;
+$color-border: rgba(#0f3b5c, 0.14);
+$color-darkest: #0b273e;
+$color-lightest: #ffffff;
+$color-darkest: #0b273e;
+
+$font-sans: 'Inter', 'Alumni Sans', sans-serif;
+
+$gutter: 1rem;
+
+$content-header-height: $gutter * 4;
